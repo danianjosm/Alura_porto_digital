@@ -1,5 +1,7 @@
 import os  
-restaurantes = ["Pizza","Macarron"]
+restaurantes = [{"nome":"praça", "categoria":"Japonesa", "Ativo":False},
+                {"nome":"Pizza suprema", "categoria":"Italiana", "Ativo":True},
+                {"nome":"sabor de casa", "categoria":"Brasileira", "Ativo":False}] # lista de dicionarios. chave e valor 
 
 def exibir_nome_do_programa():
     print("SABOR DE CASA")
@@ -27,16 +29,21 @@ def exibir_subtitulo(texto):
 
 def cadastar_novo_restaurante():
     exibir_subtitulo("Cadastro de novos restaurantes")
-    nome_restaurant  = input("Digite o nome do restaurante, para realizar o cadastro: ")  
-    restaurantes.append(nome_restaurant) # adiciona a lista 
-    print(f"O restaurante {nome_restaurant} foi cadastrado com sucesso! ")
+    nome_do_restaurante  = input("Digite o nome do restaurante, para realizar o cadastro: ")  
+    categoria = input(f"Digite o nome da categor do restaurante {nome_do_restaurante}: ")
+    dados_do_restaurante = {"nome": nome_do_restaurante, "categoria": categoria, "Ativo": False}
+    restaurantes.append(dados_do_restaurante)
+    print(f"O restaurante {nome_do_restaurante} foi cadastrado com sucesso! ")
     voltar_ao_menu_princiapal()
 
 def listar_restaurantes():
     exibir_subtitulo("Listando os restaurantes\n")
 
     for restaurante in restaurantes: # para cada = for na lista = in 
-        print(f"- {restaurante}")
+        nome_restaurante = restaurante ["nome"]
+        categoria = restaurante["categoria"]
+        ativo = restaurante['Ativo']
+        print(f"- {nome_restaurante} | {categoria} | {ativo}")
 
     voltar_ao_menu_princiapal()
     
