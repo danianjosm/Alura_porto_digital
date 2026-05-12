@@ -9,7 +9,7 @@ def exibir_nome_do_programa():
 def exibir_opcoes():    
     print("1. Cadastrar restaurante") # aula 1
     print("2. Listar restaurantes") # aula 1
-    print("3. Ativar restaurantes") # aula 1
+    print("3. Alternar estado do restaurantes") # aula 1
     print("4. Sair") # aula 1
 
 def finalizar_app():
@@ -24,7 +24,11 @@ def opcao_invalida():
 
 def exibir_subtitulo(texto):
     os.system("cls")
+    linha = "*" * (len(texto))
+    print(linha)
     print(texto)
+    print(linha)
+    print()
 
 
 def cadastar_novo_restaurante():
@@ -39,13 +43,30 @@ def cadastar_novo_restaurante():
 def listar_restaurantes():
     exibir_subtitulo("Listando os restaurantes\n")
 
+    print(f"{"nome do restaurante".ljust(22)}  |  {"categoria".ljust(20)}  |{"status"}")
     for restaurante in restaurantes: # para cada = for na lista = in 
         nome_restaurante = restaurante ["nome"]
         categoria = restaurante["categoria"]
-        ativo = restaurante['Ativo']
-        print(f"- {nome_restaurante} | {categoria} | {ativo}")
+        ativo = "ativado " if restaurante['Ativo'] else "desativado"
+        print(f"- {nome_restaurante.ljust(20)} | {categoria.ljust(20)} | {ativo}")
 
     voltar_ao_menu_princiapal()
+
+def alternar_estado_restaurante():
+    exibir_subtitulo("alternando estado do restaurante ")
+    nome_restaurante = input("Digite o nome do restaurante que deseja alternar o estado")
+    restaurante_encontrado = False
+
+    for restaurante in restaurantes:   # para cada restaurante 
+        if nome_restaurante == restaurante["nome"]:
+            restaurante_encontrado  = True
+            restaurante["Ativo"] = not restaurante["Ativo"]
+            mensagem = f"O restaurante {nome_restaurante} foi ativado com  sucesso " if restaurante["Ativo"] else f"O restaurante{nome_restaurante} foi desativado com sucesso"
+            print(mensagem)
+    if not restaurante_encontrado:
+        print("O restaurante não foi encontrado")
+    voltar_ao_menu_princiapal
+
     
 
 def escolher_opcao():
@@ -58,7 +79,7 @@ def escolher_opcao():
         elif opcao_do_usuario == 2:
              listar_restaurantes()    
         elif opcao_do_usuario ==3:
-            print("Ativar restaurante")
+            alternar_estado_restaurante()
         elif opcao_do_usuario == 4: 
             finalizar_app()
         else:
