@@ -32,6 +32,16 @@ def exibir_subtitulo(texto):
 
 
 def cadastar_novo_restaurante():
+    """Essa função é responsavel por cadastrar um novo restaurante
+    
+    Inputs: 
+    - Nome do restaurante 
+    - Categoria 
+
+    Outputs:
+    - Adiciona um novo restaurante a lista de restaurantes 
+    
+    """
     exibir_subtitulo("Cadastro de novos restaurantes")
     nome_do_restaurante  = input("Digite o nome do restaurante, para realizar o cadastro: ")  
     categoria = input(f"Digite o nome da categor do restaurante {nome_do_restaurante}: ")
